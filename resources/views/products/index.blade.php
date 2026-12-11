@@ -12,16 +12,22 @@
 
 <body class="bg-slate-50 text-slate-700">
     @include('navbar')
-
+    
     <main class="p-6">
     <div class="flex justify-between items-center mb-6">
         <div>
             <h1 class="text-2xl font-bold text-slate-800">Tabel Produk</h1>
         </div>
-        <button onclick="toggle_modal()" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700
-        text-white font-medium py-2.5 px-4 rounded-lg shadow-sm transition-colors text-sm">
-            + Tambah Product
-        </button>
+        <div class="flex items-center gap-2" >
+            <button onclick="toggle_modal()" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700
+            text-white font-medium py-2.5 px-4 rounded-lg shadow-sm transition-colors text-sm">
+            <span class="material-icons text-sm">add</span> Tambah Product
+            </button>
+            <a href="{{ route('products.pdf') }}" class="inline-flex items-center gap-1.5 bg-red-500 hover:bg-red-700
+            text-white font-medium py-2.5 px-4 rounded-lg shadow-sm transition-colors text-sm">
+            <span class="material-icons text-sm">picture_as_pdf</span> Simpan PDF
+            </a>
+        </div>
     </div>
 
     {{-- Pesan sukses --}}

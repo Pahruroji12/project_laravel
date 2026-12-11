@@ -2,7 +2,7 @@
     <div class="w-full px-4 md:px-6 h-16 flex justify-between items-center">
 
         <div class="flex items-center gap-4 md:gap-8 h-full">
-            {{-- Judul aplikasi (teks disembunyikan di layar kecil) --}}
+            
             <a href="{{ route('products.index') }}" class="flex items-center gap-2">
                 <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-blue-600 text-white text-sm font-extrabold tracking-tight">
                     RG
@@ -21,11 +21,23 @@
                 </a>
 
                 {{-- Menu Transaksi (halaman belum dibuat, sementara pakai #) --}}
-                <a href="#"
-                    class="text-slate-500 border-transparent hover:text-blue-600 flex items-center gap-1.5 h-full border-b-2 transition-colors">
+                <a href="{{ route('transactions.index') }}"
+                class="{{ request()->routeIs('transactions.index')
+                        ? 'text-blue-600 border-blue-600'
+                        : 'text-slate-500 border-transparent hover:text-blue-600' }} flex items-center gap-1.5 h-full border-b-2 transition-colors">
                     <span class="material-icons text-lg">receipt_long</span>
                     Transaksi
                 </a>
+
+                {{-- Menu Riwayat Transaksi --}}
+                <a href="{{ route('transactions.history') }}"
+                class="{{ request()->routeIs('transactions.history')
+                        ? 'text-blue-600 border-blue-600'
+                        : 'text-slate-500 border-transparent hover:text-blue-600' }} flex items-center gap-1.5 h-full border-b-2 transition-colors">
+                    <span class="material-icons text-lg">history</span>
+                    Riwayat
+                </a>
+                    
             </div>
         </div>
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ProductController extends Controller
 {
@@ -63,5 +64,17 @@ class ProductController extends Controller
 
         return redirect()->route('products.index')
             ->with('success', 'Barang berhasil dihapus.');
+    }
+
+    /**
+     * Generate PDF dari daftar produk.
+     */
+    public function generatePDF()
+    {
+        $products = Product::all();
+        $pdf = Pdf::loadView('products.products_pdf', compact('products'))
+            ->setPaper('a4', 'portrait');
+
+        return $pdf->download('Laporan-data-produk.pdf');
     }
 }
